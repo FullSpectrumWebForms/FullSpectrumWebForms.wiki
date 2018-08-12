@@ -11,5 +11,5 @@ Learning
 * [[Writing Custom Controls]]
 
 Contact/Support
-* [Request a new feature](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/issues)
-* [Report a Bug](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/issues)
+* [Request a new feature](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/issues/new?template=feature_request.md)
+* [Report a Bug](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/issues/new?template=bug_report.md)
