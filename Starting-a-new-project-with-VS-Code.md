@@ -1,3 +1,12 @@
+First, make sure you can execute the test project. Please, follow the steps provided [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms).
+
+After building the test project, create a new project in VsCode terminal, in your new project folder type  
+this:  
+  
+``shell
+dotnet new razor
+``  
+  
 We must now connect asp.net core to FSW!
 Visual Studio created a "Startup.cs" file in the root of the new project, open it and replace the "Startup" class with this:
 >
