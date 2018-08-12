@@ -1,8 +1,9 @@
 To learn how to create a project from scratch, head to this section: [Starting a new project](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Starting-a-new-project)
 
 
-## Client and Server
 I know that the following definition is a little "rude", there are a lot of tutorials on the web if you want to know how it really works. I wrote this so you can more easily understand what FSW does and how it differ from a typical web framework or web server.  
+
+
 As with most web application, there are client code and server code.
 What this means is that some of the logic is executed on the client PC in the browser, Chrome by example.
 The rest of the logic is executed on the server hosting the web application, often a server somewhere else in the world. 
