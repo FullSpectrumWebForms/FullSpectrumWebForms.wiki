@@ -1,14 +1,42 @@
 First, make sure you can execute the test project. Please, follow the steps provided [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms).
 
-After building the test project, create a new project in VsCode terminal, in your new project folder type  
-this:  
+After building the test project, create a new project in VsCode terminal, in your new project folder  
+type this:  
   
 ``shell
 dotnet new razor
 ``  
   
+Now with the project created, Create a folder "Reference" in your project and copy the tree dll file from FWS:
+  
+FSW.Semantic.dll  
+FullSpectrumWebForms.dll  
+FullSpectrumWebForms_ASPC.dll  
+  
+After, open YourProject.csproj and add this for referencing library:  
+>
+     <ItemGroup>
+         <Reference Include="FSW.Semantic">
+           <HintPath>\Reference\FSW.Semantic.dll</HintPath>
+         </Reference>
+         <Reference Include="FullSpectrumWebForms">
+           <HintPath>\Reference\FullSpectrumWebForms.dll</HintPath>
+         </Reference>
+         <Reference Include="FullSpectrumWebForms_ASPC">
+           <HintPath>\Reference\FullSpectrumWebForms_ASPC.dll</HintPath>
+         </Reference>
+       </ItemGroup>
+``  
+  
+You must also add tree NuGet package in de .csproj:
+>
+     <PackageReference Include="Microsoft.VisualStudio.Web.BrowserLink" />
+     <PackageReference Include="Microsoft.AspNetCore.SignalR.Core" Version="1.0.2" />
+     <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.0.2" />
+``
+  
 We must now connect asp.net core to FSW!
-Visual Studio created a "Startup.cs" file in the root of the new project, open it and replace the "Startup" class with this:
+VsCode open Startup.cs and replace the "Startup" class with this:
 >
     public class Startup
     {
@@ -56,11 +84,9 @@ Visual Studio created a "Startup.cs" file in the root of the new project, open i
 
 If you don't want to use semantic simply remove the lines referencing it.
 You may need to add this at the top of the file : `using Microsoft.Extensions.Configuration`
-If Visual Studio complains about the "UseBrowserLink" line, add this NuGet package to the project : 
-[Microsoft.VisualStudio.Web.BrowserLink](https://www.nuget.org/packages/Microsoft.VisualStudio.Web.BrowserLink/)
 
 Now that FSW is linked to your project, we can start creating web pages!
-Create a "Pages" folder in Visual Studio and create a file named "_layout.cshtml" in it.
+Create a "Pages" folder in VsCode and create a file named "_layout.cshtml" in it.
 This would've already be done if we started from a template project.
 Put this in it:
 >
