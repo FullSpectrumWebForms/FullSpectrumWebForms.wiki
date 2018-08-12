@@ -1,5 +1,8 @@
 To learn how to create a project from scratch, head to this section: [Starting a new project](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Starting-a-new-project)
 
+To learn about the different concepts of FSW, head to the Basic Concepts section of the wiki [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Basic-Concepts)
+
+***
 
 I know that the following definition is a little "rude", there are a lot of tutorials on the web if you want to know how it really works. I wrote this so you can more easily understand what FSW does and how it differ from a typical web framework or web server.  
 
