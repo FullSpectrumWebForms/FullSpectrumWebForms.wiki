@@ -5,6 +5,7 @@ Resources
 * [[Examples]]
 
 Learning
+* [[Starting a new project]]
 * [[Getting Started]]
 * [[Writing Custom Controls]]
 
