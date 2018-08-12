@@ -7,6 +7,7 @@ Resources
 Learning
 * [[Starting a new project]]
 * [[Getting Started]]
+* [[Basic Concepts]]
 * [[Writing Custom Controls]]
 
 Contact/Support
