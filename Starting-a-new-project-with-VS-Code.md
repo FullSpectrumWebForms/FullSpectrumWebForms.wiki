@@ -116,7 +116,13 @@ Put this in it:
 
 This is the basic html file that is loaded when you load any page. The custom content of your page will be put in the `@RenderBody()` section.
 
-Now we need to create the index page. Add a new "Razor Page" in the "Pages" folder. You will be prompted with a small form, enter "Index". You can either specify the layout we just created or create a `_viewstart` file to specify the default layout. For now, lets just specify the layout there.
+Now we need to create the index page. Add a new "Razor Page" in the "Pages" folder. In the VsCode terminal type:
+  
+``shell
+dotnet new page -n index
+``
+  
+You will be prompted with a small form, enter "Index". You can either specify the layout we just created or create a `_viewstart` file to specify the default layout. For now, lets just specify the layout there.
 If you open the html content ( simply double-click on the file we just created ), replace the line `@model FromScratch.Pages.IndexModel` with `@model FSW_ASPC.ModelBase<ProjectName.Pages.IndexPage>`
 Just replace 'ProjectName' with the name of your project.
 For now, it will complain that `IndexPage` does not exist. Let's load the .cs file. To do so, right click the file we just created and "Go to PageModel".
