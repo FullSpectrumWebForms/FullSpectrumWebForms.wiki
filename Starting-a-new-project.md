@@ -19,7 +19,7 @@ Note that there are 3 .dll required ( note that the folders will varie a little 
 2. FSW.Semantic.dll, this will provide additional controls using [Semantic-ui](https://semantic-ui.com/). It can be located in "src\FullSpectrumWebForms_Semantic\bin\Debug\netstandard2.0".
 3. FullSpectrumWebForms_ASPC.dll, this tells FSW how to interact with asp.net core.
 
-We must not connect asp.net core to FSW!
+We must now connect asp.net core to FSW!
 Visual Studio created a "Startup.cs" file in the root of the new project, open it and replace the "Startup" class with this:
 >
     public class Startup
