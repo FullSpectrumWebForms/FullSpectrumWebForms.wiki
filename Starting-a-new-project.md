@@ -131,7 +131,25 @@ Declare a button in the cs code ( in the `IndexPage` class directly, as a public
 You can now bind events to the button : 
 In the `OnPageLoad` method, listen to the `OnButtonClicked` event of the button.
 Type `BT_Test.OnButtonClicked +=`, Visual Studio should propose to create a new method automaticly, just hit tab to do it.
-Replace the content of the newly created `BT_Test_OnButtonClicked` method with something more usefull, like: `BT_Test.Text = "Wow!";`
+Replace the content of the newly created `BT_Test_OnButtonClicked` method with something more usefull, like: `BT_Test.Text = "Wow!";`  
+Your .cs class should look like this:  
+> 
+    public class IndexPage : FSW.Core.FSWPage
+    {
+        FSW.Controls.Html.Button BT_Test = new FSW.Controls.Html.Button();
+
+        public override void OnPageLoad()
+        {
+            base.OnPageLoad();
+
+            BT_Test.OnButtonClicked += BT_Test_OnButtonClicked;
+        }
+
+        private void BT_Test_OnButtonClicked(Button button)
+        {
+            BT_Test.Text = "Wow!";
+        }
+    }
 
 Now run the project, and click on the button!  
 Don't forget, this is a basic button, for more 'style' take a look at the semantic controls!
