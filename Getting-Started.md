@@ -1,6 +1,5 @@
 To learn how to create a project from scratch, head to this section: [Starting a new project](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Starting-a-new-project)
 
-This page will go through the most important concepts of FSW.
 
 ## Client and Server
 I know that the following definition is a little "rude", there are a lot of tutorials on the web if you want to know how it really works. I wrote this so you can more easily understand what FSW does and how it differ from a typical web framework or web server.  
@@ -22,4 +21,3 @@ This can often lead to complicated logic and complex interactions between client
 
 With FSW, you won't need to care about client side code. We essentially remove the step 4 and 5 of the equation and let FSW handle them. The only client side code being executed are controls, which almost all the time are already included in FSW.  
 Note that controls aren't necessarily binded to some UI element, they can be abstract like "Timers". For more informations about how to create your own controls, head [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Writing-Custom-Controls)
-
