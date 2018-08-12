@@ -122,10 +122,10 @@ And we're done!
 You should be able to run the project. Because there is just a `<h2>` in the html file, all you'll see is "Index" appear in your browser. If you want to be sure everything works, you can add some FSW controls to your page.
 
 #### !!Some tests!!
-Try adding a `<button>` element to your html code : 
-`<button id="BT_Test">Hey!</button>`
+Try adding a `<button>` element to your html code :  
+`<button id="BT_Test" data-po-Text="Hey!"></button>`
 
-Declare a button in the cs code : 
+Declare a button in the cs code ( in the `IndexPage` class directly, as a public or a private field ) :  
 `FSW.Controls.Html.Button BT_Test = new FSW.Controls.Html.Button();`
 
 You can now bind events to the button : 
@@ -133,6 +133,5 @@ In the `OnPageLoad` method, listen to the `OnButtonClicked` event of the button.
 Type `BT_Test.OnButtonClicked +=`, Visual Studio should propose to create a new method automaticly, just hit tab to do it.
 Replace the content of the newly created `BT_Test_OnButtonClicked` method with something more usefull, like: `BT_Test.Text = "Wow!";`
 
-Now run the project, and click on the button!
-
+Now run the project, and click on the button!  
 Don't forget, this is a basic button, for more 'style' take a look at the semantic controls!
