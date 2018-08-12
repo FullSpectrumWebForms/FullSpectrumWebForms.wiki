@@ -6,6 +6,8 @@ Resources
 
 Learning
 * [[Starting a new project]]
+**[[Windows]]
+**[[Linux]]
 * [[Getting Started]]
 * [[Writing Custom Controls]]
 
