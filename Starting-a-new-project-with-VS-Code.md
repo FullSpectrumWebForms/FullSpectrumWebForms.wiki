@@ -154,7 +154,7 @@ Declare a button in the cs code ( in the `IndexPage` class directly, as a public
 `FSW.Controls.Html.Button BT_Test = new FSW.Controls.Html.Button();`
 
 You can now bind events to the button : 
-In the `OnPageLoad` method, listen to the `OnButtonClicked` event of the button.
+In the `OnPageLoad` method, listen to the `OnButtonClicked` event of the button. First add reference `using FSW.Controls.Html;` and
 Type `BT_Test.OnButtonClicked += BT_Test_OnButtonClicked;` and create a new function `private void BT_Test_OnButtonClicked(Button button)`.
 Replace the content of the newly created `BT_Test_OnButtonClicked` method with something more usefull, like: `BT_Test.Text = "Wow!";`  
 Your .cs class should look like this:  
