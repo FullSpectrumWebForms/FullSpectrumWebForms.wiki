@@ -28,14 +28,14 @@ After, open YourProject.csproj and add this for referencing library:
            <HintPath>\Reference\FullSpectrumWebForms_ASPC.dll</HintPath>
          </Reference>
        </ItemGroup>
-``  
+  
   
 You must also add three NuGet package in de .csproj:
 >
      <PackageReference Include="Microsoft.VisualStudio.Web.BrowserLink" />
      <PackageReference Include="Microsoft.AspNetCore.SignalR.Core" Version="1.0.2" />
      <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.0.2" />
-``
+
   
 We must now connect asp.net core to FSW!
 VsCode open Startup.cs and replace the "Startup" class with this:
@@ -82,7 +82,7 @@ VsCode open Startup.cs and replace the "Startup" class with this:
 
             app.UseMvc();
         }
-    }``
+    }
 
 If you don't want to use semantic simply remove the lines referencing it.
 You may need to add this at the top of the file : `using Microsoft.Extensions.Configuration`
@@ -114,7 +114,7 @@ Put this in it:
         @RenderSection("Scripts", required: false)
     </body>
     </html>
-``
+
 
 This is the basic html file that is loaded when you load any page. The custom content of your page will be put in the `@RenderBody()` section.
 
@@ -130,7 +130,7 @@ Secondly, in the index.cshtml add this line to specify the layout taken for the 
 >
      @{
          Layout = "~/Pages/_layout.cshtml";
-     }`
+     }
   
 For now, it will complain that `IndexPage` does not exist. Let's load the .cs file. To do so, right click the file we just created and "Go to PageModel".
 Replace the "IndexModel" class with this one : 
@@ -143,7 +143,7 @@ Replace the "IndexModel" class with this one :
             base.OnPageLoad();
         }
     }
-``
+
 
 And we're done!
 You should be able to run the project. Because there is just a `<h2>` in the html file, all you'll see is "Index" appear in your browser. If you want to be sure everything works, you can add some FSW controls to your page.
