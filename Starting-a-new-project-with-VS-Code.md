@@ -1,5 +1,3 @@
-**(WORK IN PROGRESS)  **
-  ********
 First, make sure you can execute the test project. Please, follow the steps provided [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms).
 
 After building the test project, create a new project in VsCode terminal, in your new project folder  
