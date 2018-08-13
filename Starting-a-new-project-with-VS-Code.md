@@ -130,7 +130,7 @@ Secondly, in the index.cshtml add this line to specify the layout taken for the 
          Layout = "~/Pages/_layout.cshtml";
      }
   
-For now, it will complain that `IndexPage` does not exist. Let's load the .cs file. To do so, right click the file we just created and "Go to PageModel".
+For now, it will complain that `IndexPage` does not exist. Let's load the .cs file. To do so, click the on the file index.cshtml.cs and make sure the name space is : `namespace "ProjectName".Pages` and after
 Replace the "IndexModel" class with this one : 
 
 >
