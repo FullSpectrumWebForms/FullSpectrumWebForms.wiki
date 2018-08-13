@@ -5,16 +5,16 @@ FSW use SignalR for the communication between the client and server. It enables 
 A FSWPage is the entry point of every application. When the user connect to the server, the associated FSWPage is constructed but not initialized. The page will be initialize when the client send the "Initialize" request from SignalR, creating a "permanent" connection between the client and the server. Once this is done, FSW will go through the controls already instantiated inside the page and initialize them. The "OnPageLoad" method is the last method to be called, when everything else is ready. Note that this is almost the only time when a control may be created without being initialized right away.
 
 # Controls
-## ControlBase
-A ControlBase, as the name suggest, the base of all controls. It is an abstract class, meaning no instance of "ControlBase" alone can exist. It does not represent by itself a UI element. It contains the basic informations used by FSW to handle the control: 
+### ControlBase
+A ControlBase, as the name suggest, the base of all controls. It is an abstract class, meaning no instance of "ControlBase" alone can exist. It does not represent by itself a UI element. It contains the basic information used by FSW to handle the control: 
 1. A unique Id generated automatically
 2. An optional "Parent" control. The only moment this is not set is when the control is declared directly in the FSWPage class and is initialized before the OnPageLoad by FSW itself. In every other case, a control is owned by another control!
 3. A collection of "Children". This is mostly useful for html elements, but it can also be used to "package" multiple controls together, so that removing the parent will also remove the children.
 4. A list of properties, although the ControlBase class does not offer any property by its own.   
    
-To remove a control, simply remove it from the parent ( `parentControl.Children.Remove(childControl);` ) or call `Remove();` on the control
+To remove a control, simply remove it from the parent ( `parentControl.Children.Remove(childControl);` ) or call `Remove();` on the control. Please note that you cannot use the control anymore after that! It cannot be added to another parent. You can check if a control is still "alive"/"active" by using the `IsRemoved` property.
 
-## HtmlControlBase
+### HtmlControlBase
 HtmlControlBase is the parent of all "UI" controls. It is not an abstract class, meaning you can create a HtmlControlBase to map to any basic UI element that does not requires advanced features ( Ex, `<p>`, `<br>`, ... ). The HtmlControlBase offers all the basic properties to manipulate a control: 
 1. Adding or removing css classes, in html: `class="..."`
 2. Adding or removing attributes, in html: `theAttribute="..."`
@@ -32,7 +32,7 @@ The HtmlControlBase offer a "InnerText" property for basic element, like `<p>` o
 A "OnClicked" event is also provided, although it is disabled by default until you bind a method to it ( for performance reasons )
 A lot more is included in a HtmlControlBase, for more information please refer to the [API Reference](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/API-Reference) section of the wiki.  
 
-# Control Properties
+### Control Properties
 A control property is a value that is shared between the client and the server. It is associated with a control and is used by the control both client and server side. If a control need to store a value that the client doesn't need to access than it must not be stored in a property. A basic example of a control property is the "Text" property of a "TextBox" : 
 >
     public string Text
@@ -52,3 +52,14 @@ Every time the `Text` property is set, an event is sent to the client to inform 
     }
 
 Both the client and the server can listen to "on changed" events for any number of properties at the same time.
+
+### Custom Control Event
+A custom control event is a event exchanged between the client and the server. It can be sent or received. It is used, by example, to indicate that a user pressed the 'Enter' key in a TextBox: 
+> that.customControlEvent("OnEnterPressedFromClient", {});    
+
+It is also useful to send information that you don't necessarily want or need to store in properties.
+
+# Session
+In FSW, a Session is just like any other Session you know. It is used to store information about a client and keep it even when the client navigate the different pages or leave for a short amount of time. It is automatically created when the user first connect, an id and an authentication is stored using cookies in the client browser and used to match the client to an existing session. In case of an invalid authentication or invalid id, a new session is generated. As long as there is a connection to a page, the session will stay active. If the client closes all the pages, the sessions will stay active for an additional 8 hours. ( will soon be configurable )
+To access the session, use the `Session` property on a page. If you are creating your own controls and need to access the session, you can use the `Session` property obtained via the `ControlBase` class. To set or get values to the session you can either use the `GetObject<T>(string key)` method, or the index operator ( `Session["MyKey"]` ). `GetObject` will throw an exception if the key is not found, the index operator will return null.
+
