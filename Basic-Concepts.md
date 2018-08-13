@@ -1,0 +1,54 @@
+# SignalR
+FSW use SignalR for the communication between the client and server. It enables two side communication, meaning the server can send datas to the client without having to wait for the client to ask for them. To learn more about SignalR, head [here](https://docs.microsoft.com/en-us/aspnet/core/signalr/introduction?view=aspnetcore-2.1)
+
+# FSWPage
+A FSWPage is the entry point of every application. When the user connect to the server, the associated FSWPage is constructed but not initialized. The page will be initialize when the client send the "Initialize" request from SignalR, creating a "permanent" connection between the client and the server. Once this is done, FSW will go through the controls already instantiated inside the page and initialize them. The "OnPageLoad" method is the last method to be called, when everything else is ready. Note that this is almost the only time when a control may be created without being initialized right away.
+
+# Controls
+## ControlBase
+A ControlBase, as the name suggest, the base of all controls. It is an abstract class, meaning no instance of "ControlBase" alone can exist. It does not represent by itself a UI element. It contains the basic informations used by FSW to handle the control: 
+1. A unique Id generated automatically
+2. An optional "Parent" control. The only moment this is not set is when the control is declared directly in the FSWPage class and is initialized before the OnPageLoad by FSW itself. In every other case, a control is owned by another control!
+3. A collection of "Children". This is mostly useful for html elements, but it can also be used to "package" multiple controls together, so that removing the parent will also remove the children.
+4. A list of properties, although the ControlBase class does not offer any property by its own.   
+   
+To remove a control, simply remove it from the parent ( `parentControl.Children.Remove(childControl);` ) or call `Remove();` on the control
+
+## HtmlControlBase
+HtmlControlBase is the parent of all "UI" controls. It is not an abstract class, meaning you can create a HtmlControlBase to map to any basic UI element that does not requires advanced features ( Ex, `<p>`, `<br>`, ... ). The HtmlControlBase offers all the basic properties to manipulate a control: 
+1. Adding or removing css classes, in html: `class="..."`
+2. Adding or removing attributes, in html: `theAttribute="..."`
+3. Adding or removing css properties, in html: `style="cssProperty: value;"`  
+
+It also offers some usefull C# properties to manipulate them more easily:
+1. Width, Height
+2. Color, BackgroundColor
+3. Display ( `display: block`, `display: flex`, ... )
+3. Float ( `float: left`, `float: right`, ... )
+4. PaddingLeft, right
+5. ...   
+
+The HtmlControlBase offer a "InnerText" property for basic element, like `<p>` or `<a>`. It changes the text inside the control ( `<p>inner text here</p>` )  
+A "OnClicked" event is also provided, although it is disabled by default until you bind a method to it ( for performance reasons )
+A lot more is included in a HtmlControlBase, for more information please refer to the [API Reference](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/API-Reference) section of the wiki.  
+
+# Control Properties
+A control property is a value that is shared between the client and the server. It is associated with a control and is used by the control both client and server side. If a control need to store a value that the client doesn't need to access than it must not be stored in a property. A basic example of a control property is the "Text" property of a "TextBox" : 
+>
+    public string Text
+    {
+        get => GetProperty<string>(PropertyName());
+        set => SetProperty(PropertyName(), value);
+    }
+
+Every time the `Text` property is set, an event is sent to the client to inform him of the change. The client code in the TextBox control will then update the text inside the <input> element. Of course the property is also declared client-side: 
+>
+    (typescript)
+    get Text(): string {
+        return this.getPropertyValue<this, string>("Text");
+    }
+    set Text(value: string) {
+        this.setPropertyValue<this>("Text", value);
+    }
+
+Both the client and the server can listen to "on changed" events for any number of properties at the same time.
