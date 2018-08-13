@@ -6,10 +6,10 @@ After building the test project, create a new project in VsCode terminal, in you
 type this:  
   
 ``shell
-dotnet new razor
+dotnet new web
 ``  
   
-Now with the project created, Create a folder "Reference" in your project and copy the tree dll file from FWS:
+Now with the project created, Create a folder "Reference" in your project and copy the three dll file from FWS:
   
 FSW.Semantic.dll  
 FullSpectrumWebForms.dll  
@@ -30,7 +30,7 @@ After, open YourProject.csproj and add this for referencing library:
        </ItemGroup>
 ``  
   
-You must also add tree NuGet package in de .csproj:
+You must also add three NuGet package in de .csproj:
 >
      <PackageReference Include="Microsoft.VisualStudio.Web.BrowserLink" />
      <PackageReference Include="Microsoft.AspNetCore.SignalR.Core" Version="1.0.2" />
@@ -88,7 +88,7 @@ If you don't want to use semantic simply remove the lines referencing it.
 You may need to add this at the top of the file : `using Microsoft.Extensions.Configuration`
 
 Now that FSW is linked to your project, we can start creating web pages!
-Create a "Pages" folder in VsCode and create a file named "_layout.cshtml" in it.
+Create a "Pages" folder in VsCode and create a file named "_layout.cshtml" in it (Right click and select new file).
 This would've already be done if we started from a template project.
 Put this in it:
 >
@@ -124,9 +124,14 @@ Now we need to create the index page. Add a new "Razor Page" in the "Pages" fold
 dotnet new page -n index
 ``
   
-You will be prompted with a small form, enter "Index". You can either specify the layout we just created or create a `_viewstart` file to specify the default layout. For now, lets just specify the layout there.
-If you open the html content ( simply double-click on the file we just created ), replace the line `@model FromScratch.Pages.IndexModel` with `@model FSW_ASPC.ModelBase<ProjectName.Pages.IndexPage>`
+First open the html content ( simply double-click on the file we just created ), replace the line `@model FromScratch.Pages.IndexModel` with `@model FSW_ASPC.ModelBase<ProjectName.Pages.IndexPage>`
 Just replace 'ProjectName' with the name of your project.
+Secondly, in the index.cshtml add this line to specify the layout taken for the index page:  
+>
+     @{
+         Layout = "~/Pages/_layout.cshtml";
+     }`
+  
 For now, it will complain that `IndexPage` does not exist. Let's load the .cs file. To do so, right click the file we just created and "Go to PageModel".
 Replace the "IndexModel" class with this one : 
 
@@ -152,7 +157,7 @@ Declare a button in the cs code ( in the `IndexPage` class directly, as a public
 
 You can now bind events to the button : 
 In the `OnPageLoad` method, listen to the `OnButtonClicked` event of the button.
-Type `BT_Test.OnButtonClicked +=`, Visual Studio should propose to create a new method automaticly, just hit tab to do it.
+Type `BT_Test.OnButtonClicked += BT_Test_OnButtonClicked;` and create a new function `private void BT_Test_OnButtonClicked(Button button)`.
 Replace the content of the newly created `BT_Test_OnButtonClicked` method with something more usefull, like: `BT_Test.Text = "Wow!";`  
 Your .cs class should look like this:  
 > 
