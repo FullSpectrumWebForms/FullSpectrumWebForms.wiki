@@ -10,7 +10,7 @@ A ControlBase, as the name suggest, is the base of all controls. It is an abstra
 1. A unique Id generated automatically
 2. An optional "Parent" control. The only moment this is not set is when the control is declared directly in the FSWPage class and is initialized before the OnPageLoad by FSW itself. In every other case, a control is owned by another control!
 3. A collection of "Children". This is mostly useful for html elements, but it can also be used to "package" multiple controls together, so that removing the parent will also remove the children.
-4. A list of properties, although the ControlBase class does not offer any property by its own.   
+4. A list of [Control Properties](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Basic-Concepts#control-properties), although the ControlBase class does not offer any property by its own.   
    
 To remove a control, simply remove it from the parent ( `parentControl.Children.Remove(childControl);` ) or call `Remove();` on the control. Please note that you cannot use the control anymore after that! It cannot be added to another parent. You can check if a control is still "alive"/"active" by using the `IsRemoved` property.
 
