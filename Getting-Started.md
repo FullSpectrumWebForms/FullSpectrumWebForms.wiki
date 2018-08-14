@@ -24,4 +24,5 @@ This can often lead to complicated logic and complex interactions between client
 5. Client set the datas X, Y, Z on the correct controls in the UI
 
 With FSW, you won't need to care about client side code. We essentially remove the step 4 and 5 of the equation and let FSW handle them. The only client side code being executed are controls, which almost all the time are already included in FSW.  
-Note that controls aren't necessarily binded to some UI element, they can be abstract like "Timers". For more informations about how to create your own controls, head [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Writing-Custom-Controls)
+Note that controls aren't necessarily binded to some UI element, they can be abstract like "Timers". For more informations about how to create your own controls, head [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Writing-Custom-Controls)  
+To keep learning about FSW, head to the [Basic Concepts](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Basic-Concepts) section of the wiki
