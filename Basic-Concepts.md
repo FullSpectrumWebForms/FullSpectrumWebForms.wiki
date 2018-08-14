@@ -55,7 +55,7 @@ Every time the `Text` property is set, an event is sent to the client to inform 
     }
 
 Both the client and the server can listen to "on changed" events for any number of properties at the same time.
-Most of the time, controls will listen to FSW events and offer you "cleaner" events. Like the OnTextChanged event of the TextBox : 
+Most of the time, controls will listen to FSW events internally and offer you "cleaner" events. Like the OnTextChanged event of the TextBox : 
 > TB_Test.OnTextChanged += TB_Test_OnTextChanged;
 
 ### Custom Control Event
