@@ -14,6 +14,7 @@ If developing a desktop application is an option, then FSW will work perfectly.
 It is also the perfect solution for developing small internal web site, used by a couple hundred of users at the same time.
 
 <h2>When not to use</h2>
-Due to the nature of FSW, the "server" load will increase a lot faster than traditional web servers.
-As a rule of thumb, if you consider having more than a couple thousands of users connected at the same time on your server, than FSW is not an option.
-If you still want to use FSW for such applications, consider developing a desktop application using FSW.
+Due to the nature of FSW, the "server" load will increase a lot faster than a traditional web server.
+As a rule of thumb, if you consider having more than a couple thousands of users connected concurrently on your server, then FSW is not an option.
+
+If you still want to use FSW for such applications, consider developing a desktop application instead using the library.
