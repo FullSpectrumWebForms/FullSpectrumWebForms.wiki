@@ -1,3 +1,7 @@
+# Creating a project from our template
+
+To create a new project based on our existing template, head [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Starting-a-project-from-template)
+
 # Creating a project from scratch
 
 ## Using Visual Studio
