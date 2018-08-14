@@ -36,7 +36,7 @@ A "OnClicked" event is also provided, although it is disabled by default until y
 A lot more is included in a HtmlControlBase, for more information please refer to the [API Reference](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/API-Reference) section of the wiki.  
 
 ### Control Properties
-A control property is a value that is shared between the client and the server. It is associated with a control and is used by the control both client and server side. If a control need to store a value that the client doesn't need to access than it must not be stored in a control property. A basic example of a control property is the "Text" property of a "TextBox" : 
+A control property is a value that is shared between the client and the server. It is associated with a control and is used by the control both client and server side. If a control need to store a value that the client doesn't need to access than it must not be stored in a control property. Note that a control property isn't a C# property, you still can use C# properties. A basic example of a control property is the "Text" property of a "TextBox" : 
 >
     public string Text
     {
