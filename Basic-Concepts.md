@@ -59,7 +59,7 @@ Most of the time, controls will listen to FSW events internally and offer you "c
 > TB_Test.OnTextChanged += TB_Test_OnTextChanged;
 
 ### Custom Control Event
-A custom control event is a event exchanged between the client and the server. It can be sent or received. It is used, by example, to indicate that a user pressed the 'Enter' key in a TextBox: 
+A custom control event is a event exchanged between the client and the server, they go both ways. They are used internally inside controls. By example, it is used to indicate that a user pressed the 'Enter' key in a TextBox: 
 > that.customControlEvent("OnEnterPressedFromClient", {});    
 
 It is also useful to send information that you don't necessarily want or need to store in properties, or if you have a very big set of data and want to update it partly instead of sending all the data again.
