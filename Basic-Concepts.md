@@ -69,9 +69,9 @@ In FSW, a session is just like any other session you know. It is used to store i
 The life span of the session is reinitialized if the user connect again before the session is disposed.  
 To access the session, use the `Session` property on a page. If you are creating your own controls and need to access the session from inside a control, you can use the `Session` property obtained via the `ControlBase` class.  
 To set or get values to the session you can either use the `GetObject<T>(string key)` method, or the index operator ( `Session["MyKey"]` ). `GetObject` will throw an exception if the key is not found, the index operator will return null.    
-The easiest way to handle sessions is to create a class and have a single instance of this class for each session. You can than add a property to your page access it without having to "hardcode" strings everywhere : 
+The easiest way to handle sessions is to create a class and have a single instance of this class for each session. You can than add a property to your page and access it without having to "hardcode" strings everywhere : 
 >
-    public new MySessionClass MySession
+    public MySessionClass MySession
     {
         get => base.Session.GetObject<MySessionClass>("MySession");
         set => base.Session["MySession"] = value;
