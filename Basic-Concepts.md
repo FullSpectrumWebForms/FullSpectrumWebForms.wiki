@@ -55,6 +55,8 @@ Every time the `Text` property is set, an event is sent to the client to inform 
     }
 
 Both the client and the server can listen to "on changed" events for any number of properties at the same time.
+Most of the time, controls will listen to FSW events and offer you "cleaner" events. Like the OnTextChanged event of the TextBox : 
+> TB_Test.OnTextChanged += TB_Test_OnTextChanged;
 
 ### Custom Control Event
 A custom control event is a event exchanged between the client and the server. It can be sent or received. It is used, by example, to indicate that a user pressed the 'Enter' key in a TextBox: 
