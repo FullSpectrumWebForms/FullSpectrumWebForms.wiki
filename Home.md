@@ -11,7 +11,7 @@ The goal of FSW is to allow the creation of application with the flexibility of 
 <h2>When to use</h2>
 FSW is perfect for local applications. You can see it as an equivalent of WPF, WinForms, etc.
 If developing a desktop application is an option, then FSW will work perfectly.
-It is also the perfect solution for developing small internal web site, used by a couple hundred of users at the same time.
+It is also the perfect solution for developing small internal web sites, used by a couple hundred of users at the same time.
 
 <h2>When not to use</h2>
 Due to the nature of FSW, the "server" load will increase a lot faster than a traditional web server.
