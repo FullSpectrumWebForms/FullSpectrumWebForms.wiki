@@ -12,7 +12,10 @@ A ControlBase, as the name suggest, is the base of all controls. It is an abstra
 3. A collection of "Children". This is mostly useful for html elements, but it can also be used to "package" multiple controls together, so that removing the parent will also remove the children.
 4. A list of [Control Properties](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Basic-Concepts#control-properties), although the ControlBase class does not offer any property by its own.   
    
-To remove a control, simply remove it from the parent ( `parentControl.Children.Remove(childControl);` ) or call `Remove();` on the control. Please note that you cannot use the control anymore after that! It cannot be added to another parent. You can check if a control is still "alive"/"active" by using the `IsRemoved` property.
+To remove a control, simply remove it from the parent:
+> parentControl.Children.Remove(childControl);  
+
+Or call `Remove();` on the control. Please note that you cannot use the control anymore after that! It cannot be added to another parent. You can check if a control is still "alive"/"active" by using the `IsRemoved` property.
 
 ### HtmlControlBase
 HtmlControlBase is the parent of all "UI" controls. It is not an abstract class, meaning you can create a HtmlControlBase to map to any basic UI element that does not requires advanced features ( Ex, `<p>`, `<br>`, ... ). The HtmlControlBase offers all the basic properties to manipulate a control: 
@@ -29,11 +32,11 @@ It also offers some usefull C# properties to manipulate them more easily:
 5. ...   
 
 The HtmlControlBase offer a "InnerText" property for basic element, like `<p>` or `<a>`. It changes the text inside the control ( `<p>inner text here</p>` )  
-A "OnClicked" event is also provided, although it is disabled by default until you bind a method to it ( for performance reasons )
+A "OnClicked" event is also provided, although it is disabled by default until you bind a method to it ( for performance reasons )  
 A lot more is included in a HtmlControlBase, for more information please refer to the [API Reference](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/API-Reference) section of the wiki.  
 
 ### Control Properties
-A control property is a value that is shared between the client and the server. It is associated with a control and is used by the control both client and server side. If a control need to store a value that the client doesn't need to access than it must not be stored in a property. A basic example of a control property is the "Text" property of a "TextBox" : 
+A control property is a value that is shared between the client and the server. It is associated with a control and is used by the control both client and server side. If a control need to store a value that the client doesn't need to access than it must not be stored in a control property. A basic example of a control property is the "Text" property of a "TextBox" : 
 >
     public string Text
     {
@@ -60,14 +63,22 @@ A custom control event is a event exchanged between the client and the server. I
 It is also useful to send information that you don't necessarily want or need to store in properties, or if you have a very big set of data and want to update it partly instead of sending all the data again.
 
 # Session
-In FSW, a session is just like any other session you know. It is used to store information about a client and keep it even when the client navigate the different pages or leave for a short amount of time. It is automatically created when the user first connect, an id and an authentication is stored using cookies in the client browser and used to match the client to an existing session. In case of an invalid authentication or invalid id, a new session is generated. As long as there is a connection to a page, the session will stay active. If the client closes all the pages, the sessions will stay active for an additional 8 hours. ( will soon be configurable )
-To access the session, use the `Session` property on a page. If you are creating your own controls and need to access the session, you can use the `Session` property obtained via the `ControlBase` class. To set or get values to the session you can either use the `GetObject<T>(string key)` method, or the index operator ( `Session["MyKey"]` ). `GetObject` will throw an exception if the key is not found, the index operator will return null.    
-The easiest way to handle sessions is to create a class and have a single instance of this class for each session. You can than add a property to access it without having to "hardcode" strings everywhere.
+In FSW, a session is just like any other session you know. It is used to store information about a client and keep it even when the client navigate the different pages or leave for a short amount of time. It is automatically created when the user first connect, an id and an authentication is stored using cookies in the client browser and used to match the client to an existing session. In case of an invalid authentication or invalid id, a new session is generated. As long as there is a connection to a page, the session will stay active. If the client closes all the pages, the sessions will stay active for an additional 8 hours. ( will soon be configurable )  
+The life span of the session is reinitialized if the user connect again before the session is disposed.  
+To access the session, use the `Session` property on a page. If you are creating your own controls and need to access the session from inside a control, you can use the `Session` property obtained via the `ControlBase` class.  
+To set or get values to the session you can either use the `GetObject<T>(string key)` method, or the index operator ( `Session["MyKey"]` ). `GetObject` will throw an exception if the key is not found, the index operator will return null.    
+The easiest way to handle sessions is to create a class and have a single instance of this class for each session. You can than add a property to your page access it without having to "hardcode" strings everywhere : 
+>
+    public new MySessionClass MySession
+    {
+        get => base.Session.GetObject<MySessionClass>("MySession");
+        set => base.Session["MySession"] = value;
+    }
 
 # Hosted Services
 
 In FSW, a hosted services is a thread running in background on the server. It is used to execute code without blocking the communications between client and server.  
-It is very important to remember that you **cannot** access any FSW controls from a hosted service ( from a thread ). FSW **can and will** use the control inside a page while the hosted service is running. This could cause concurrent access to the same variable. There are a lots of tutorials out there where you can learn about multi-threading, before using hosted services you should take a look if you are unsure about this!  
+It is very important to remember that you **cannot** access any FSW controls from a hosted service ( from a thread ) without locking the page. FSW **can and will** use the control inside a page while the hosted service is running. This could cause concurrent access to the same variable. There are a lots of tutorials out there where you can learn about multi-threading, before using hosted services you should take a look if you are unsure about this!  
 You can prevent a FSWPage from accessing its controls by using the `ServerSideLock` property of the FSWPage like so : 
 >
     using(ServerSideLock)
@@ -75,11 +86,11 @@ You can prevent a FSWPage from accessing its controls by using the `ServerSideLo
         MyControl.MyProperty = theValue;
     }
 
-The changes made to controls inside a `ServerSideLock` are processed once you dispose of the lock ( when you exit the `using` )
+The changes made to controls inside a `ServerSideLock` are processed once you dispose of the lock ( when you exit the `using` ). You only have to use the ServerSideLock when inside a Hosted Service, all events called by controls are already inside a ServerSideLock. By example, if you listen to "OnButtonClicked", you don't need to use a ServerSideLock inside the callback!
 
-### Hosted services per pages
+### Hosted services per page instances
 
-To register a new hosted service you can use of the 2 following methods on a FSWPage :  
+To register a new hosted service you can use one of the 2 following methods on a FSWPage :  
 > RegisterHostedService(Action callback, HostedServicePriority priority = HostedServicePriority.Medium) 
 
 Use this method when you have something you want to execute once. If you are starting a lot of small services, specify a priority, they will be executed in their priority order, one by one. If you need a hosted service to run continually or want to execute something right away and skip priorities, set the priority to `HostedServicePriority.NewThread`.  
@@ -87,10 +98,17 @@ Note that these hosted services won't quit themselves if the client close the pa
 
 > public void RegisterHostedService(TimeSpan callbackInterval, Action callback)  
 
-Use this method when you need to call some code every once in a while. By example if you need to update a value from the DB every 15 secondes, set the `callbackInterval` to `TimeSpan.FromSeconds(15)`, and the callback will be executed every 15 secondes in a background thread.  
+Use this method when you need to call some code every once in a while. By example if you need to update a value from the DB every 15 seconds, set the `callbackInterval` to `TimeSpan.FromSeconds(15)`, and the callback will be executed every 15 seconds in a background thread.  
 If you registered a hosted service with a TimeSpan, the service will free itself if the page is closed by the user, but only once the callback is completed.
 
-### Static hosted service
-A Static Hosted Service is a special kind of Hosted Service. There can only be a single Static Hosted Service per type of page ( ** !!not per instance!! **).
+### Static Hosted Service
+A Static Hosted Service is a special kind of Hosted Service. There can only be a single Static Hosted Service per type of page ( **!!not per instance!!**).
 A Static Hosted Services is useful if you need to execute some code in background, regardless of how many clients are connected. By example, if you need to update some values in the DB every 15 seconds but the values are the same for every client, you can use a hosted services to requests the value every 15 seconds and "push" the new value to every clients.
-The Static Hosted Service offers special access to a list of all active FSWPage. You can use it call methods on every or some pages. You can also listen to the `OnNewConnection` and `OnConnectionClosed` events to be informed every time a client connect or disconnect.
+The Static Hosted Service offers special access to a list of all active FSWPage. You can use it call methods on every or some pages. You can also listen to the `OnNewConnection` and `OnConnectionClosed` events to be informed every time a client connect or disconnect.  
+To create a Static Hosted Service, create a new class based on `FSW.Core.StaticHostedService`. You will need to specify the class of your FSW page as a template: 
+> public class MyStaticHostedServiceForMyPage: FSW.Core.StaticHostedService<MyPage>
+
+You will need to create a single instance of this class ( a singleton ) : 
+> public static readonly MyStaticHostedServiceForMyPage StaticHostedServicePageSingleton = new MyStaticHostedServiceForMyPage();
+
+Note that by using this simplistic method for the singleton, the Static Hosted Service will only start once at least one user loaded the FSWPage. 
