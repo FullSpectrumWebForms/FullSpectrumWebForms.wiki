@@ -1,6 +1,6 @@
 To learn how to create a project from scratch, head to this section: [Starting a new project](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Starting-a-new-project)
 
-To learn about the different concepts of FSW, head to the Basic Concepts section of the wiki [here](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Basic-Concepts)
+To learn about the different concepts of FSW, head to the [Basic Concepts](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Basic-Concepts) section of the wiki
 
 ***
 
