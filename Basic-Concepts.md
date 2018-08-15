@@ -105,12 +105,20 @@ If you registered a hosted service with a TimeSpan, the service will free itself
 
 ### Static Hosted Service
 A Static Hosted Service is a special kind of Hosted Service. There can only be a single Static Hosted Service per type of page ( **!!not per instance!!**).
-A Static Hosted Services is useful if you need to execute some code in background, regardless of how many clients are connected. By example, if you need to update some values in the DB every 15 seconds but the values are the same for every client, you can use a hosted services to requests the value every 15 seconds and "push" the new value to every clients.
+A Static Hosted Services is useful if you need to execute some code in background, regardless of how many clients are connected. By example, if you need to update some values in the DB every 15 seconds but the values are the same for every client, you can use a static hosted services to requests the value every 15 seconds and "push" the new value to every clients, instead of creating a "normal" hosted service on each client and requesting the value for each of them.
 The Static Hosted Service offers special access to a list of all active FSWPage. You can use it call methods on every or some pages. You can also listen to the `OnNewConnection` and `OnConnectionClosed` events to be informed every time a client connect or disconnect.  
-To create a Static Hosted Service, create a new class based on `FSW.Core.StaticHostedService`. You will need to specify the class of your FSW page as a template: 
-> public class MyStaticHostedServiceForMyPage: FSW.Core.StaticHostedService<MyPage>
+To create a Static Hosted Service, create a new class based on `FSW.Core.StaticHostedService`. You will need to specify the class of your FSW page as a template:   
+`public class MyStaticHostedServiceForMyPage: FSW.Core.StaticHostedService<MyPage>`
 
 You will need to create a single instance of this class ( a singleton ) : 
 > public static readonly MyStaticHostedServiceForMyPage StaticHostedServicePageSingleton = new MyStaticHostedServiceForMyPage();
 
-Note that by using this simplistic method for the singleton, the Static Hosted Service will only start once at least one user loaded the FSWPage. 
+Note that by using this simplistic method for the singleton, the Static Hosted Service will only start when at least one user loaded the FSWPage. 
+
+# Template Container
+A Template Container is a special control allowing you use the content of an HTML file as a template for you controls or pages. It allows you to use complex HTML layouts without generating it all using FSW. To create a template, you need to create an HTML file in either the wwwroot or the "Pages" folder of your project. The path to the file is provided to the TemplateContainer control at creation. You can then use a [Custom Control Selector](https://github.com/FullSpectrumWebForms/FullSpectrumWebForms/wiki/Basic-Concepts#custom-control-selector) to map control to the html elements inside your template, or use the provided method of the TemplateContainer class to let it do the work for you.  
+Once you've created a TemplateContainer, the html file will be downloaded client-side ( using a standard GET HTTP request ) and added inside the TemplateContainer element. The html file will also be cached client-side until the client disconnect, making the TemplateContainer really fast at requesting the same template multiple times. This also allows it to be used in more stressful or aggressive way, like using a TemplateContainer for every item of a "ListView".  
+
+# Custom Control Selector
+A Custom Control Selector is an attribute you can set on any html control with a parent at its creation. It is used to specify the "selector" used on the parent to find the child. It is mainly used by the Template Container to map controls to html content after the initialization of the FSWPage but I've since opened the access to the property to resolve some more complex situation. Using the `CustomSelector` property of a control, you could use libraries that generates html code and manipulate this code even if FSW didn't generated it itself. The `CustomSelector` property uses the [find](https://api.jquery.com/find/) method of JQuery to find the match, so any selector valid with JQuery will work.  
+Note that it is not possible to map multiple controls to the same UI element. It is also not possible to use a selector that would yield multiple result, as of right now this would simply select the first result. The selector also need to yield at least 1 result, or an exception will be thrown.
