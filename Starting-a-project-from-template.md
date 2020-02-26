@@ -10,9 +10,8 @@ To setup VSCode on either Linux or Windows, head [here](https://github.com/FullS
 
 # Loading the ProjectTemplate
 
-Then, head to the "ProjectTemplate" folder inside the FSW repository you just cloned.  
+Then, head to the "TestBlazorApplication" folder inside the FSW repository you just cloned.  
 If you want, you can copy that folder somewhere else on your PC, it doesn't have to stay in the FSW project folder.
 
-Once this is done, you can either open the "ProjectTemplate" folder in VSCode or open the "ProjectTemplate.sln" file in Visual Studio.  
-
-If you run the project, you will see an empty page with a button, if everything went right, clicking the button should change the text!
+Once this is done, you can either open the "TestBlazorApplication" folder in VSCode or open the "TestBlazorApplication.csproj" file in Visual Studio.
+Remember to remove the project reference to FSW and add the package reference.
